@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodLab — Maquette v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design tokens : interface neutre, la couleur vient des créations */
+:root{
+  --bg:#F7F6F3; --surface:#FFFFFF; --text:#1C1B19; --muted:#66625C;
+  --line:#E3E0DA; --control:#8A857D; --accent:#1C1B19; --on-accent:#FFFFFF; --focus:#2F5BD3;
+  --radius:8px; --space:16px;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2}
+h1{font-size:clamp(28px,4vw,40px)} h2{font-size:22px} h3{font-size:17px}
+header{display:flex;flex-wrap:wrap;gap:var(--space);align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.logo{font:500 21px var(--serif)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+main{max-width:1120px;margin:auto;padding:32px 24px 64px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--control);background:var(--surface);border-radius:var(--radius);padding:8px 14px;font-weight:500}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+nav button{border-color:transparent;background:none;color:var(--muted)}
+nav button[aria-current]{background:var(--bg);color:var(--text)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.screen[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;gap:var(--space);justify-content:space-between;align-items:end;margin-bottom:28px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:var(--space);grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space)}
+.strip{display:flex;height:120px;border-radius:4px;overflow:hidden;margin-bottom:12px}
+.strip i{flex:1}
+.empty{border-style:dashed;display:grid;place-content:center;text-align:center;gap:10px;min-height:200px}
+form{max-width:640px;display:grid;gap:20px}
+label,legend{font-weight:600;display:block;margin-bottom:6px}
+input,textarea,select{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--control);border-radius:var(--radius)}
+details{display:grid;gap:12px} summary{cursor:pointer;font-weight:600;margin-bottom:12px}
+section{margin-bottom:36px} section>h2{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 12px;background:var(--surface)}
+.swatch b{display:block;height:96px;border-radius:4px;margin-bottom:10px;border:1px solid var(--line)}
+.palette{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row button{padding:4px 10px;font-size:13px}
+.editor{display:grid;gap:var(--space);grid-template-columns:180px minmax(0,1fr) 220px}
+.tools{display:grid;gap:8px;align-content:start}
+.canvas{position:relative;aspect-ratio:297/210;background:#fff;border:1px solid var(--line);container-type:inline-size}
+.el{position:absolute;overflow:hidden}
+.el.selected{outline:2px solid var(--focus);outline-offset:3px}
+@media(max-width:860px){.editor{grid-template-columns:minmax(0,1fr)}.canvas{order:-1}.tools{grid-template-columns:1fr 1fr}.tools h3{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">MoodLab</span>
+  <nav aria-label="Écrans de la maquette">
+    <button data-go="projets" aria-current="page">Projets</button>
+    <button data-go="brief">Brief</button>
+    <button data-go="direction">Direction artistique</button>
+    <button data-go="moodboard">Moodboard</button>
+  </nav>
+</header>
+<main>
+
+<div class="screen" id="projets">
+  <div class="head"><div><h1>Vos projets</h1><p class="muted">D'une intention à une planche cohérente.</p></div><button class="primary" data-go="brief">Nouveau projet</button></div>
+  <div class="grid">
+    <article class="card"><div class="strip" aria-hidden="true"><i style="background:#D9B88F"></i><i style="background:#C4623F"></i><i style="background:#2E5E73"></i><i style="background:#F4EBDD"></i></div><h3>Été analogique</h3><p class="muted">Événement · modifié hier</p></article>
+    <article class="card"><div class="strip" aria-hidden="true"><i style="background:#26352B"></i><i style="background:#7C8F6A"></i><i style="background:#D8D3C0"></i><i style="background:#9A5B3A"></i></div><h3>Atelier sous-bois</h3><p class="muted">Marque · modifié il y a 4 jours</p></article>
+    <div class="card empty"><p class="muted">Une idée, une émotion,<br>quelques mots suffisent.</p><button data-go="brief">Commencer</button></div>
+  </div>
+</div>
+
+<div class="screen" id="brief" hidden>
+  <div class="head"><div><h1>Votre brief</h1><p class="muted">Seuls les trois premiers champs sont obligatoires.</p></div></div>
+  <form>
+    <div><label for="nom">Nom du projet</label><input id="nom" required minlength="3" maxlength="80" value="Été analogique"></div>
+    <div><label for="desc">Description</label><textarea id="desc" rows="4" required minlength="20" maxlength="1000">Une soirée d'été méditerranéenne, chaleureuse et nostalgique.</textarea><span class="muted">20 à 1 000 caractères</span></div>
+    <div><label for="amb">Ambiance</label><input id="amb" required value="solaire, nostalgique, spontané"><span class="muted">1 à 8 mots-clés, séparés par des virgules</span></div>
+    <details><summary>Préciser (facultatif)</summary>
+      <div><label for="dom">Domaine</label><select id="dom"><option>Libre</option><option>Mode</option><option>Événement</option><option>Éditorial</option><option>Marque</option><option>Décoration</option><option>Autre</option></select></div>
+      <div><label for="sty">Style</label><input id="sty" placeholder="Minimaliste, rétro, organique…"></div>
+      <div><label for="pro">Couleurs à privilégier</label><input id="pro" placeholder="#C4623F, #2E5E73"></div>
+      <div><label for="evi">Couleurs à éviter</label><input id="evi" placeholder="#FF00FF"></div>
+      <div><label for="pub">Public cible</label><input id="pub"></div>
+    </details>
+    <div><button type="button" class="primary" data-go="direction">Générer l'univers</button></div>
+  </form>
+</div>
+
+<div class="screen" id="direction" hidden>
+  <div class="head"><div><h1>Été analogique</h1><p class="muted">Une atmosphère solaire, nostalgique et spontanée.</p><div class="chips"><span class="chip">solaire</span><span class="chip">grain argentique</span><span class="chip">méditerranéen</span></div></div><button class="primary" data-go="moodboard">Composer le moodboard</button></div>
+  <section><h2>Palette</h2><div class="grid palette" id="palette"></div></section>
+  <section><h2>Typographies</h2><div class="grid">
+    <article class="card"><p style="font:500 32px var(--serif)">Fin d'après-midi</p><p>Le soleil descend sur la terrasse.</p><p class="muted">Fraunces + Inter · sensation éditoriale, lecture claire.</p><div class="row"><button>Appliquer</button><button>Verrouiller</button></div></article>
+    <article class="card"><p style="font:italic 32px Georgia,serif">Fin d'après-midi</p><p style="font-family:Verdana,sans-serif">Le soleil descend sur la terrasse.</p><p class="muted">Georgia + Verdana · plus intime et rétro.</p><div class="row"><button>Appliquer</button><button>Verrouiller</button></div></article>
+  </div></section>
+  <section><h2>Pistes visuelles</h2><div class="grid">
+    <div class="card">Photographie argentique d'une terrasse méditerranéenne au crépuscule.</div>
+    <div class="card">Nature morte : verres, agrumes et ombres longues sur une nappe en lin.</div>
+  </div></section>
+</div>
+
+<div class="screen" id="moodboard" hidden>
+  <div class="head"><div><h1>Moodboard</h1><p class="muted" role="status">✓ Enregistré</p></div><button class="primary">Exporter PNG / PDF</button></div>
+  <div class="editor">
+    <div class="card tools"><h3>Ajouter</h3><button>Image</button><button>Couleur</button><button>Titre</button><button>Texte</button><button>Typographie</button><button>Forme</button></div>
+    <div class="canvas" aria-label="Planche au format A4 paysage">
+      <div class="el" style="left:5%;top:7%;width:42%;height:86%;background:linear-gradient(165deg,#E9B872,#C4623F 55%,#2E5E73)"><span style="position:absolute;bottom:8px;left:8px;background:#fff;padding:0 6px;font-size:12px">Image d'exemple</span></div>
+      <div class="el selected" style="left:52%;top:9%;width:43%;font:500 6cqw/1.1 var(--serif)">Été<br>analogique</div>
+      <div class="el" style="left:52%;top:48%;width:20%;height:22%;background:#C4623F"></div>
+      <div class="el" style="left:74%;top:48%;width:20%;height:22%;background:#2E5E73"></div>
+      <div class="el" style="left:52%;top:77%;width:42%;font-size:2.2cqw">Lumière dorée, lin froissé, conversations qui s'étirent.</div>
+    </div>
+    <div class="card tools"><h3>Titre sélectionné</h3><button>Modifier</button><button>Dupliquer</button><button>Verrouiller</button><button>Avancer</button><button>Reculer</button><button>Supprimer</button></div>
+  </div>
+</div>
+</main>
+<script>
+const colors=[["Sable chaud","#D9B88F","Fond"],["Écume","#F4EBDD","Surface"],["Encre brune","#33241C","Texte"],["Terracotta","#C4623F","Accent"],["Bleu large","#2E5E73","Secondaire"]];
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
+document.getElementById("palette").innerHTML=colors.map(([n,h,r])=>{
+  const c=ratio(h,"#33241C");
+  const info=r==="Texte"?"Couleur de texte":`Texte : ${c.toFixed(1)}:1 ${c>=4.5?"✓ lisible":"✕ insuffisant"}`;
+  return `<article class="card swatch"><b style="background:${h}"></b><h3>${n}</h3><p class="muted">${r} · ${h}</p><p>${info}</p><div class="row"><button data-copy="${h}">Copier</button><button>Remplacer</button><button>Verrouiller</button></div></article>`}).join("");
+document.addEventListener("click",e=>{
+  const copy=e.target.closest("[data-copy]");
+  if(copy){navigator.clipboard?.writeText(copy.dataset.copy).then(()=>copy.textContent="Copié ✓");return}
+  const go=e.target.closest("[data-go]")?.dataset.go;
+  if(!go)return;
+  document.querySelectorAll(".screen").forEach(s=>s.hidden=s.id!==go);
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.go===go?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  scrollTo(0,0);
+});
+</script>
+</body>
+</html>

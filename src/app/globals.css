@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Interface neutre : la couleur vient des créations (voir design/maquette.html) */
+@theme {
+  --color-bg: #f7f6f3;
+  --color-surface: #ffffff;
+  --color-text: #1c1b19;
+  --color-muted: #66625c;
+  --color-line: #e3e0da;
+  --color-control: #8a857d;
+  --color-focus: #2f5bd3;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
